@@ -59,7 +59,8 @@ func (s *Server) AuthMiddleware() fiber.Handler {
 		}
 
 		path := c.Path()
-		vaultControl := path == "/v1/vault/status" || path == "/v1/vault/lock"
+		// These work on a locked vault and never try to reopen it.
+		vaultControl := path == "/v1/vault/status" || path == "/v1/vault/lock" || path == "/v1/auth/logout"
 		if !vaultControl && crypto.Global.IsLocked(apiKey.OrgID) {
 			s.unlockWithToken(apiKey, raw, c)
 		}
@@ -81,6 +82,7 @@ func (s *Server) AuthMiddleware() fiber.Handler {
 		c.Locals("actor", apiKey.ID)
 		c.Locals("permissions", apiKey.Permissions)
 		c.Locals("scope_project", apiKey.Project)
+		c.Locals("key_kind", apiKey.Kind)
 
 		return c.Next()
 	}

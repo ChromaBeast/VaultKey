@@ -39,7 +39,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
-  const { lockVault, user } = useAuth();
+  const { logout, user } = useAuth();
 
   const actions: PaletteAction[] = [
     { id: 'create-secret', icon: Plus, label: 'Create New Secret', category: 'ACTIONS', run: () => { onClose(); if (onOpenCreateSecret) onOpenCreateSecret(); else if (location.pathname === '/secrets') window.dispatchEvent(new CustomEvent(CREATE_SECRET_EVENT)); else navigate('/secrets', { state: { createSecret: true } }); } },
@@ -49,7 +49,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
     { id: 'nav-billing', icon: CreditCard, label: 'Billing & Subscriptions', category: 'NAVIGATION', run: () => { navigate('/billing'); onClose(); } },
     { id: 'nav-settings', icon: Lock, label: 'Settings & Team Access', category: 'NAVIGATION', run: () => { navigate('/settings'); onClose(); } },
     { id: 'nav-docs', icon: BookOpen, label: 'Documentation & API Reference', category: 'NAVIGATION', run: () => { navigate('/docs'); onClose(); } },
-    { id: 'lock-vault', icon: ShieldAlert, label: 'Log out', category: 'SECURITY', run: async () => { onClose(); await lockVault(); navigate('/login'); } },
+    { id: 'log-out', icon: ShieldAlert, label: 'Log out', category: 'SECURITY', run: async () => { onClose(); await logout(); navigate('/login'); } },
   ];
 
   const available = actions.filter((action) => action.id !== "create-secret" || canWriteSecrets(user?.role))

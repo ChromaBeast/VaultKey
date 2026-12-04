@@ -2,6 +2,7 @@ package api
 
 import (
 	"vaultkey/internal/crypto"
+	"vaultkey/internal/db"
 	"vaultkey/internal/version"
 
 	"github.com/gofiber/fiber/v2"
@@ -44,4 +45,21 @@ func (s *Server) handleStatus(c *fiber.Ctx) error {
 		"locked":  crypto.Global.IsLocked(orgID),
 		"version": version.Version,
 	})
+}
+
+// handleLogout ends the calling login session and nothing else. It does not
+// lock or seal the vault, so machine tokens (CI, agent-gateway) and the
+// user's other sessions keep working. Locking is a separate, explicit action
+// (POST /v1/vault/lock).
+func (s *Server) handleLogout(c *fiber.Ctx) error {
+	orgID, _ := c.Locals("org_id").(string)
+	actor, _ := c.Locals("actor").(string)
+	if c.Locals("key_kind") != db.KeyKindSession {
+		return c.Status(400).JSON(fiber.Map{"error": "logout is for login sessions; revoke API keys with DELETE /v1/api-keys/:id"})
+	}
+	if _, err := s.DB.RevokeAPIKey(orgID, actor); err != nil {
+		return c.Status(500).JSON(fiber.Map{"error": "failed to end session"})
+	}
+	_ = s.LogAuditOrg(orgID, "LOGOUT", nil, nil, actor, c.IP(), c.Get("User-Agent"))
+	return c.JSON(fiber.Map{"status": "logged out"})
 }

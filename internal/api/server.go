@@ -122,6 +122,7 @@ func (s *Server) setupRoutes() {
 
 	authGroup.Get("/vault/status", s.handleStatus)
 	authGroup.Post("/vault/lock", s.handleLock)
+	authGroup.Post("/auth/logout", s.handleLogout)
 	authGroup.Post("/shares", s.handleCreateShare)
 
 	authGroup.Post("/secrets", s.handleCreateSecret)

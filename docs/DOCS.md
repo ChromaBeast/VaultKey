@@ -194,6 +194,8 @@ curl -s -X GET "https://your-vaultkey-server.com/v1/secrets/values?project=backe
 |---|---|---|---|
 | POST | `/v1/auth/signup` | Create org and admin | Public |
 | POST | `/v1/auth/login` | Log in | Public |
+| POST | `/v1/auth/logout` | End the calling login session (the vault stays open for API keys) | Bearer (session) |
+| POST | `/v1/vault/lock` | Seal the vault for every token until a password unlock | Bearer (admin) |
 | POST | `/v1/secrets` | Create or update a secret | Bearer |
 | GET | `/v1/secrets/values` | Fetch decrypted values | Bearer |
 | POST | `/v1/shares` | One-time secret link | Bearer |
