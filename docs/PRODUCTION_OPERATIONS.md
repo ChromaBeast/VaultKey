@@ -6,6 +6,8 @@ The production server refuses to start without a strong `VAULTKEY_HMAC_KEY`, rea
 
 Recurring billing is disabled when its settings are all blank. To enable it, set all five `RAZORPAY_*` values in `.env`: API key ID, API secret, webhook secret, Pro plan ID, and Enterprise plan ID. Use plan IDs created in the matching Razorpay account. Partial billing configuration is rejected at startup. Keep `.env` readable only by the deployment operator.
 
+Free-plan limits (25 secrets, 2 API keys, 2 members, no rollback or share links) apply only while billing is enabled. With billing off, as on a typical self-hosted server, nobody can upgrade, so no limits are enforced. Login sessions never count toward the API key limit.
+
 ## SQLite backups
 
 The Compose deployment stores its database in `./data/vaultkey.db`. A single VPS disk is the whole business, so run continuous off-site replication:

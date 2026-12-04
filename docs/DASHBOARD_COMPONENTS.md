@@ -263,8 +263,8 @@ SettingsPage.tsx
 - **Core Methods**:
   - `login(email, password)` -> `POST /v1/auth/login`
   - `signup(email, password, orgName)` -> `POST /v1/auth/signup`
-  - `lockVault()` -> `POST /v1/vault/lock` (Destroys server-side cached master keys in RAM, clears client storage, sets state null)
-  - `logout()` -> Purges client session immediately.
+  - `lockVault()` -> `POST /v1/vault/lock` (Seals the vault and destroys server-side cached master keys in RAM, so every token, machine tokens included, gets `VAULT_LOCKED` until a password unlock; then logs out)
+  - `logout()` -> `POST /v1/auth/logout` (Revokes only this session token, then clears client storage. The vault stays open for API keys and other sessions.)
 
 ### 2. Global Event Bus
 - `vk_cmd_open`: Dispatched by metrics card or shortcut; listened to by `AppLayout` to open command palette.

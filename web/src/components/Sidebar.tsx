@@ -98,7 +98,7 @@ export const AppSidebar: React.FC = () => {
       <ConfirmDialog
         isOpen={logoutOpen}
         title="Log out?"
-        message={isAdminRole(user?.role) ? "This clears your browser session and requests a workspace vault lock." : "This clears your browser session."}
+        message="This signs you out of this browser. API keys and your other sessions keep working."
         confirmLabel="Log out"
         danger
         loading={logoutLoading}

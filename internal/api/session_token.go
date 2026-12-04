@@ -34,6 +34,7 @@ func (s *Server) createSessionToken(orgID, name, permissions string) (string, er
 		Permissions:   permissions,
 		ExpiresAt:     &expiresAt,
 		Active:        true,
+		Kind:          db.KeyKindSession,
 		WrappedOrgKey: wrapOrgKeyForToken(orgID, rawToken, id),
 	}
 	if err := s.DB.CreateAPIKey(apiKey); err != nil {

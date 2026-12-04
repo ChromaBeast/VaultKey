@@ -4,6 +4,7 @@ import "testing"
 
 func TestFreePlanGatesTeamFeatures(t *testing.T) {
 	server, database := testServer(t)
+	enableBilling(server) // plan limits only apply where billing is configured
 	signup := decode(t, doJSON(t, server.App, "POST", "/v1/auth/signup", map[string]string{
 		"org_name": "Free Org", "org_slug": "free-org", "email": "owner@free.local", "password": "owner-password-1",
 	}, ""))

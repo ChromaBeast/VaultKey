@@ -99,6 +99,15 @@ var migrations = []migration{
 		}
 		return addColumn(d, "organizations", "vault_sealed", "INTEGER NOT NULL DEFAULT 0")
 	}},
+	{version: 10, fn: func(d *sql.DB) error {
+		// Separate login sessions from API keys so sessions stop counting
+		// toward plan limits. Sessions were only told apart by name before.
+		if err := addColumn(d, "api_keys", "kind", "TEXT NOT NULL DEFAULT 'api'"); err != nil {
+			return err
+		}
+		_, err := d.Exec(`UPDATE api_keys SET kind = 'session' WHERE name LIKE 'Session: %'`)
+		return err
+	}},
 }
 
 func runMigrations(d *sql.DB) error {

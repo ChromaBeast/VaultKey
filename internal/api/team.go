@@ -132,6 +132,13 @@ func (s *Server) handleDeleteUser(c *fiber.Ctx) error {
 		}
 	}
 
+	// End the member's sessions first. Each session carries its own wrapped
+	// copy of the org key, so leaving them active would keep the member able
+	// to read secrets, and even reopen an idle-locked vault, until expiry.
+	if err := s.DB.RevokeUserSessions(orgID, target.Email, ""); err != nil {
+		return c.Status(500).JSON(fiber.Map{"error": "failed to end member's sessions"})
+	}
+
 	n, err := s.DB.DeleteUser(orgID, targetID)
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{"error": "failed to remove member"})
@@ -141,5 +148,6 @@ func (s *Server) handleDeleteUser(c *fiber.Ctx) error {
 	}
 
 	_ = s.LogAuditOrg(orgID, "USER_REMOVED", nil, nil, actor+"->"+target.Email, c.IP(), c.Get("User-Agent"))
+	_ = s.LogAuditOrg(orgID, "SESSION_REVOKE_ALL", nil, nil, actor+"->"+target.Email, c.IP(), c.Get("User-Agent"))
 	return c.JSON(fiber.Map{"status": "removed"})
 }

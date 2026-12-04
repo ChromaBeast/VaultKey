@@ -10,7 +10,13 @@ const (
 	freeMaxSeats   = 2
 )
 
+// orgOnFreePlan reports whether free-plan limits apply to the org. Limits
+// only apply when billing is configured: a server without Razorpay settings
+// (self-hosted) has no way to upgrade, so nothing is capped there.
 func (s *Server) orgOnFreePlan(orgID string) bool {
+	if !s.Config.BillingEnabled() {
+		return false
+	}
 	org, err := s.DB.GetOrganizationByID(orgID)
 	return err == nil && org != nil && org.Plan == "free"
 }

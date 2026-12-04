@@ -8,6 +8,8 @@ import (
 	"math/big"
 	"strings"
 	"time"
+	"vaultkey/internal/crypto"
+	"vaultkey/internal/db"
 
 	"github.com/gofiber/fiber/v2"
 	"golang.org/x/crypto/bcrypt"
@@ -146,17 +148,59 @@ func (s *Server) handleResetPassword(c *fiber.Ctx) error {
 		return c.Status(404).JSON(fiber.Map{"error": "user not found"})
 	}
 
+	org, err := s.DB.GetOrganizationByID(user.OrgID)
+	if err != nil || org == nil {
+		return c.Status(500).JSON(fiber.Map{"error": "organization not found"})
+	}
+	if org.KeyScheme != "envelope" {
+		return c.Status(409).JSON(fiber.Map{
+			"error": "this vault still uses the older key format, so a reset would make its secrets unreadable. Sign in once with your current password to upgrade it, or ask an admin for help.",
+			"code":  "LEGACY_VAULT",
+		})
+	}
+
+	// Each user's copy of the org key is sealed with their password. A reset
+	// has to re-seal it with the new password, which needs the org key in
+	// memory. If the vault is locked, refuse rather than change the password
+	// and leave the vault unopenable. The reset token stays valid so the user
+	// can retry once someone unlocks the vault.
+	orgKey, err := cryptoGetKey(user.OrgID)
+	if err != nil {
+		return c.Status(423).JSON(fiber.Map{
+			"error": "the vault is locked, so your password can't be reset without making your secrets unreadable. Ask an admin to unlock the vault, then try again.",
+			"code":  "VAULT_LOCKED",
+		})
+	}
+	defer crypto.Zero(orgKey)
+
+	newWrap, err := crypto.WrapMasterKey(orgKey, req.Password)
+	if err != nil {
+		return c.Status(500).JSON(fiber.Map{"error": "failed to re-wrap vault key"})
+	}
+
 	pwHash, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
 		return c.Status(500).JSON(fiber.Map{"error": "failed to hash password"})
 	}
 
-	if err := s.DB.UpdateUserPassword(user.ID, string(pwHash)); err != nil {
+	if err := s.DB.SetPasswordAndKeyWrap(user.ID, string(pwHash), db.KeyWrap{
+		OrgID:      user.OrgID,
+		UserID:     user.ID,
+		WrappedKey: newWrap.Ciphertext,
+		WrapSalt:   hex.EncodeToString(newWrap.Salt),
+		KDFParams:  newWrap.Params.Encode(),
+	}); err != nil {
 		return c.Status(500).JSON(fiber.Map{"error": "failed to update password"})
 	}
 
 	_ = s.DB.DeleteReset(reset.ID)
+	// Whoever reset the password may not be whoever was signed in: end every
+	// existing session for this user.
+	revokeErr := s.DB.RevokeUserSessions(user.OrgID, user.Email, "")
 	_ = s.LogAuditOrg(user.OrgID, "PASSWORD_RESET", nil, nil, user.ID, c.IP(), c.Get("User-Agent"))
+	if revokeErr == nil {
+		_ = s.LogAuditOrg(user.OrgID, "SESSION_REVOKE_ALL", nil, nil, user.ID, c.IP(), c.Get("User-Agent"))
+	}
 
 	return c.JSON(fiber.Map{
 		"status":  "success",

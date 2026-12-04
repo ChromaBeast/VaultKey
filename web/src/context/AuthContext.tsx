@@ -52,18 +52,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSession((session) => ({ ...session, org: newOrg }));
   };
 
-  const logout = async () => {
-    try {
-      await apiFetch('/v1/vault/lock', { method: 'POST' });
-    } catch {
-      // Locking the vault server-side is best-effort during logout.
-    }
+  const clearLocalSession = () => {
     clearStoredSession();
     setSession({ token: null, user: null, org: null });
   };
 
+  // Ends this browser's session only. The vault stays open, so API keys
+  // (CI, agent-gateway) and other signed-in sessions keep working.
+  const logout = async () => {
+    try {
+      await apiFetch('/v1/auth/logout', { method: 'POST' });
+    } catch {
+      // Ending the session server-side is best-effort: the local copy is
+      // cleared either way and the token expires on its own.
+    }
+    clearLocalSession();
+  };
+
+  // Seals the vault for everyone, machine tokens included, until someone
+  // unlocks it with a password. An explicit admin action, not part of logout.
   const lockVault = async () => {
+    let lockError: unknown = null;
+    try {
+      await apiFetch('/v1/vault/lock', { method: 'POST' });
+    } catch (err) {
+      lockError = err;
+    }
     await logout();
+    if (lockError) throw lockError;
   };
 
   return (
