@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { LandingHeader } from './LandingHeader';
 import { LandingFooter } from './LandingFooter';
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'VaultKey | App secrets, outside your files',
+  '/': 'VaultKey | Keep app secrets out of your files',
   '/how-it-works': 'How it works | VaultKey',
   '/security': 'Why VaultKey | Security and access',
   '/pricing': 'Pricing | VaultKey',

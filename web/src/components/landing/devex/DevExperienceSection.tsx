@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { RunCommand } from './RunCommand';
 
 export const DevExperienceSection: React.FC = () => {
@@ -20,7 +19,7 @@ export const DevExperienceSection: React.FC = () => {
         <div>
           <RunCommand />
           <Link to="/docs#cli" className="mt-5 inline-flex items-center gap-2 text-sm text-primary hover:text-primary-hover font-medium">
-            Read the CLI setup guide <ArrowRight size={14} aria-hidden="true" />
+            Read the CLI setup guide
           </Link>
         </div>
       </div>

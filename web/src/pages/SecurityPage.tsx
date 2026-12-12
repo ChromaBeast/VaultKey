@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { BenefitsSection } from '../components/landing/comparison/BenefitsSection';
 import { SecurityDocSection } from '../components/docs/SecurityDocSection';
 export function SecurityPage() {
@@ -7,7 +6,7 @@ export function SecurityPage() {
     <section className="marketing-page-intro section-shell">
       <h1>Understand the vault<br />before you trust it.</h1>
       <p>How VaultKey stores secrets, controls access, and records activity for your team.</p>
-      <Link to="/docs#security" className="marketing-text-link">Read the technical security model <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link to="/docs#security" className="marketing-text-link">Read the technical security model</Link>
     </section>
     <BenefitsSection />
     <section className="marketing-reading-section section-shell" aria-labelledby="security-model-title">

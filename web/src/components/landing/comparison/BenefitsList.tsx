@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 const BENEFITS = [
   ['Memory-Derivation & AES-256-GCM', 'Secrets are encrypted at rest with AES-256-GCM using random 12-byte nonces. The master key derives in RAM upon unlock and clears when the vault locks.'],
@@ -17,7 +16,7 @@ export const BenefitsList: React.FC = () => (
       </div>
     ))}
     <Link to="/docs#security" className="mt-6 inline-flex items-center gap-2 text-sm text-primary hover:text-primary-hover font-medium">
-      Explore encryption and the audit ledger <ArrowRight size={14} aria-hidden="true" />
+      Explore encryption and the audit ledger
     </Link>
   </div>
 );

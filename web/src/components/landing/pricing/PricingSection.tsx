@@ -54,7 +54,7 @@ export const PricingSection: React.FC<{ showHeading?: boolean }> = ({ showHeadin
   return (
     <section id="pricing" className="section-shell">
       <PricingModule
-        title={showHeading ? 'Start free. Grow with your team.' : ''}
+        title={showHeading ? 'Start free and add your team when you need it.' : ''}
         plans={plans}
         onSelectPlan={(plan) => {
           if (plan.id === 'enterprise') {

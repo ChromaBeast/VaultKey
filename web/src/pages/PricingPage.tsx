@@ -3,7 +3,7 @@ import { PricingSection } from '../components/landing/pricing/PricingSection';
 export function PricingPage() {
   return <>
     <section className="marketing-page-intro section-shell">
-      <h1>Start free.<br />Grow with your team.</h1>
+      <h1>Start free and add your team when you need it.</h1>
       <p>Try VaultKey on your own project, choose a team workspace, or discuss a custom setup.</p>
     </section>
     <h2 className="sr-only">Compare plans</h2>
