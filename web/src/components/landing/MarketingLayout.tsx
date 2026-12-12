@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { LandingHeader } from './LandingHeader';
 import { LandingFooter } from './LandingFooter';
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'VaultKey | App secrets, outside your files',
+  '/': 'VaultKey | Keep app secrets out of your files',
   '/how-it-works': 'How it works | VaultKey',
   '/security': 'Why VaultKey | Security and access',
   '/pricing': 'Pricing | VaultKey',
@@ -17,6 +17,10 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/how-it-works': 'Connect your applications to VaultKey with the CLI, SDKs, or REST API.',
   '/security': 'Understand VaultKey encryption, scoped access, key lifecycle, and the audit ledger.',
   '/pricing': 'Compare VaultKey Free, Team, and Enterprise plans for your projects and workspace.',
+  '/terms': 'The terms that apply when you use VaultKey.',
+  '/privacy': 'What VaultKey collects, how it is stored, and how to delete it.',
+  '/refunds': 'How VaultKey handles cancellations and refunds.',
+  '/contact': 'Contact VaultKey about support, billing, security reports or Enterprise plans.',
 };
 export function MarketingLayout() {
   const { pathname, hash } = useLocation();

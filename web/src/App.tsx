@@ -7,6 +7,7 @@ import { PublicShell } from './components/PublicShell';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastHost } from './components/Toast';
 import { PageLoader } from './components/PageLoader';
+import { CanonicalUrl } from './components/CanonicalUrl';
 const LandingPage = lazy(() => import('./pages/LandingPage').then((module) => ({ default: module.LandingPage })));
 import { MarketingLayout } from './components/landing/MarketingLayout';
 const HowItWorksPage = lazy(() => import('./pages/HowItWorksPage').then((module) => ({ default: module.HowItWorksPage })));
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <CanonicalUrl />
         <ErrorBoundary>
           <Suspense fallback={<PageLoader />}>
           <Routes>
