@@ -17,7 +17,7 @@ export const LegalPage: React.FC<{ title: string; children: React.ReactNode }> =
     .map((child) => child.props.title);
   return (
     <>
-      <section className="page-intro-v2 vk-glow" style={{ textAlign: 'left' }}>
+      <section className="doc-intro">
         <div className="section-shell" style={{ justifyItems: 'start', paddingBottom: 40 }}>
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-muted-foreground">
             <Link to="/" className="hover:text-foreground">Home</Link><span aria-hidden="true">/</span><span className="text-[#cbd5e1]">{title}</span>

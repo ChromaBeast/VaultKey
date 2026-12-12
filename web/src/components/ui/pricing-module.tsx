@@ -35,19 +35,13 @@ export function PricingModule({
   return (
     <div className="w-full">
       {/* Header */}
-      {title && <div className="section-header-center">
-        <h2 className="section-title">
-          {title}
-        </h2>
-        {subtitle && (
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mt-3 leading-relaxed">
-            {subtitle}
-          </p>
-        )}
+      {title && <div>
+        <h2 className="section-title">{title}</h2>
+        {subtitle && <p className="section-lede">{subtitle}</p>}
       </div>}
 
-      {/* Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-6xl mx-auto items-stretch">
+      {/* Plan columns */}
+      <div className="plans">
         {plans.map((plan) => (
           <PricingCard
             key={plan.id}

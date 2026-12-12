@@ -18,12 +18,14 @@ const Cell: React.FC<{ value: string }> = ({ value }) => {
 };
 
 export const PlanCompare: React.FC = () => (
-  <section className="section-shell" aria-labelledby="compare-title">
-    <h2 id="compare-title" className="section-title">Compare plans</h2>
-    <p className="section-lede">Everything in Free is included in Team.</p>
-    <div className="table-wrap glass plan-compare">
+  <section className="home-row section-shell" aria-labelledby="compare-title">
+    <div className="home-side">
+      <h2 id="compare-title" className="section-title">Compare plans</h2>
+      <p>Everything in Free is included in Team.</p>
+    </div>
+    <div className="home-main table-wrap plan-compare">
       <table>
-        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" style={{ color: 'var(--violet-light)' }}>Team</th><th scope="col">Enterprise</th></tr></thead>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Team</th><th scope="col">Enterprise</th></tr></thead>
         <tbody>{ROWS.map(([feature, ...cells]) => (
           <tr key={feature}><th scope="row">{feature}</th>{cells.map((c, i) => <td key={i}><Cell value={c} /></td>)}</tr>
         ))}</tbody>

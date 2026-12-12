@@ -35,7 +35,6 @@ export const LandingFooter: React.FC = () => (
       </div>
       <div className="marketing-footer-bottom">
         <p>© {new Date().getFullYear()} VaultKey Systems. All rights reserved.</p>
-        <p className="status"><span aria-hidden="true" />All systems operational</p>
       </div>
     </div>
   </footer>

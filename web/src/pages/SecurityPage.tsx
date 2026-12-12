@@ -5,15 +5,19 @@ import { SecurityDocSection } from '../components/docs/SecurityDocSection';
 
 export function SecurityPage() {
   return <>
-    <PageIntro eyebrow="Security model" lead="Understand the vault" accent="before you trust it." linkTo="/docs#security" linkLabel="Read the technical security model">
+    <PageIntro title="Understand the vault before you trust it." linkTo="/docs#security" linkLabel="Read the technical security model">
       How VaultKey stores secrets, controls access, and records activity for your team.
     </PageIntro>
     <BenefitsSection />
-    <section className="marketing-reading-section section-shell" aria-labelledby="security-model-title">
-      <h2 id="security-model-title" className="section-title">Inside the security model.</h2>
+    <section className="home-row section-shell" aria-labelledby="security-flow-title">
+      <div className="home-side">
+        <h2 id="security-flow-title" className="section-title">How a secret reaches your app.</h2>
+        <p>VaultKey decrypts secrets in server memory when they are read, and your app receives plaintext at runtime. Protect the server, your API tokens and your app processes.</p>
+      </div>
       <SecurityFlow />
+    </section>
+    <section className="marketing-reading-section section-shell" aria-label="Security model details">
       <div className="marketing-security-model"><SecurityDocSection /></div>
-      <div className="marketing-note"><h3>Know the boundary.</h3><p>VaultKey decrypts secrets in server process memory when they are read. Your application receives plaintext at runtime. Protect the server, API tokens, and application processes.</p></div>
     </section>
   </>;
 }

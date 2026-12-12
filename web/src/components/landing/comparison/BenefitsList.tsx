@@ -1,28 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Lock, ScrollText, Server, Users } from 'lucide-react';
-import { IconTile, type Tone } from '@/components/ui';
 
-const PILLARS: { icon: React.ReactNode; tone: Tone; title: string; text: string }[] = [
-  { icon: <Lock size={22} />, tone: 'blue', title: 'Encrypted at rest', text: 'AES-256-GCM with random 12-byte nonces. The master key derives in RAM on unlock and clears when the vault locks.' },
-  { icon: <Users size={22} />, tone: 'blue', title: 'Scoped access', text: 'Scoped machine tokens (admin, write, read) for services and pipelines. Secrets inject into process memory without touching disk.' },
-  { icon: <ScrollText size={22} />, tone: 'blue', title: 'Tamper-evident audit', text: 'Every secret mutation and read chains to the previous entry with HMAC-SHA256, enabling live tamper verification.' },
-  { icon: <Server size={22} />, tone: 'blue', title: 'RAM-only keys', text: 'Unwrapped keys live in server memory. They are never written to disk or logged.' },
+const PILLARS: { title: string; text: string }[] = [
+  { title: 'Encrypted at rest', text: 'AES-256-GCM with a random 12-byte nonce. The master key is derived in memory on unlock and cleared when the vault locks.' },
+  { title: 'Scoped access', text: 'Admin, write and read tokens for services and pipelines. Secrets go into process memory without touching disk.' },
+  { title: 'Tamper-evident audit', text: 'Every read and change is chained to the previous entry with HMAC-SHA256, so tampering shows up when you verify.' },
+  { title: 'Keys in memory only', text: 'Unwrapped keys live in server memory. They are never written to disk or logged.' },
 ];
 
 export const BenefitsList: React.FC = () => (
-  <div>
-    <div className="security-pillars">
-      {PILLARS.map((p) => (
-        <article key={p.title} className="glass">
-          <IconTile tone={p.tone} size="lg">{p.icon}</IconTile>
-          <h3>{p.title}</h3>
-          <p>{p.text}</p>
-        </article>
-      ))}
-    </div>
-    <Link to="/docs#security" className="mt-8 inline-flex items-center gap-2 text-sm text-primary hover:text-primary-hover font-medium">
-      Explore encryption and the audit ledger <ArrowRight size={14} aria-hidden="true" />
-    </Link>
-  </div>
+  <dl className="home-main home-list">
+    {PILLARS.map((p) => (
+      <div key={p.title}><dt>{p.title}</dt><dd>{p.text}</dd></div>
+    ))}
+  </dl>
 );

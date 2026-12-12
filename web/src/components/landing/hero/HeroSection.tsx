@@ -1,27 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HeroTerminal } from './HeroTerminal';
 
-const TRUST = ['AES-256-GCM encryption', 'HMAC audit ledger', 'CLI · SDK · MCP'];
-
 export const HeroSection: React.FC = () => (
-  <section id="hero" className="landing-hero vk-glow vk-glow-left">
-    <div className="section-shell hero-v2">
-      <div className="hero-v2-copy">
-        <span className="vk-pill"><Sparkles size={14} aria-hidden="true" /> New: MCP access for AI coding agents</span>
-        <h1>App secrets.<br /><span className="vk-accent-text">Outside your files.</span></h1>
-        <p>Store API keys and passwords in an encrypted vault. Load them into your app at runtime. No .env files, no leaked keys.</p>
-        <div className="hero-v2-cta">
-          <Button asChild size="xl"><Link to="/signup">Start free <ArrowRight size={18} aria-hidden="true" /></Link></Button>
-          <Button asChild variant="secondary" size="xl"><Link to="/how-it-works">How it works</Link></Button>
+  <section id="hero" className="landing-hero section-shell home-hero">
+    <h1>Keep app secrets out of your files.</h1>
+    <div className="home-hero-grid">
+      <div className="home-hero-copy">
+        <p>Store API keys and passwords in an encrypted vault. VaultKey loads them into your app when it starts, so no .env file sits on disk.</p>
+        <div className="home-dock">
+          <Button asChild size="xl" className="shadow-none"><Link to="/signup">Start free</Link></Button>
+          <Link to="/how-it-works" className="home-textlink">How it works</Link>
         </div>
-        <ul className="hero-v2-trust">
-          {TRUST.map((label) => (
-            <li key={label}><Check size={16} strokeWidth={2.5} aria-hidden="true" />{label}</li>
-          ))}
-        </ul>
       </div>
       <HeroTerminal />
     </div>
