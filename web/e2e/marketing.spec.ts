@@ -9,6 +9,10 @@ const PAGES: [string, RegExp][] = [
   ['/docs', /Developer Docs/i],
   ['/contact', /Contact us/i],
   ['/terms', /Terms of Service/i],
+  ['/privacy', /Privacy Policy/i],
+  ['/refunds', /Refund/i],
+  ['/about', /About VaultKey/i],
+  ['/grievance', /Grievance Officer/i],
   ['/login', /Sign in/i],
   ['/signup', /Create your account/i],
 ];

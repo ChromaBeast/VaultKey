@@ -56,3 +56,9 @@
     .marketing-footer-cols { gap: 28px 48px; }
     }
 }
+
+/* Placeholder for a legal detail the owner still has to supply. Remove before launch. */
+.tbd { background: #5c4a00; color: #ffe9a3; padding: 0 4px; border-radius: 3px; }
+.legal-dl { display: grid; grid-template-columns: 9rem 1fr; gap: 8px 16px; }
+.legal-dl dt { color: var(--vk-text-muted); }
+.marketing-footer-bottom p + p { margin-top: 6px; font-size: .8125rem; }

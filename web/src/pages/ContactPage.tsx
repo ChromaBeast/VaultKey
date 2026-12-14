@@ -1,8 +1,9 @@
 import React from 'react';
-import { FileText, Mail, ShieldCheck } from 'lucide-react';
+import { FileText, Mail, Scale, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { IconTile, type Tone } from '../components/ui/IconTile';
 import { LEGAL } from '../lib/legal';
+import { Tbd } from '../components/legal/Tbd';
 
 interface ContactCard { icon: React.ReactNode; tone: Tone; title: string; lead: string; body: React.ReactNode; note?: string }
 
@@ -11,13 +12,18 @@ export const ContactPage: React.FC = () => {
   const cards: ContactCard[] = [
     {
       icon: <Mail size={22} />, tone: 'blue', title: 'Support and billing', lead: 'Email us for product help, plan changes or billing questions.',
-      body: <><a className="contact-mail" href={mail()}>{LEGAL.supportEmail}</a>{LEGAL.phone && <p>Phone: {LEGAL.phone}</p>}</>,
+      body: <><a className="contact-mail" href={mail()}>{LEGAL.supportEmail}</a><p>Phone: {LEGAL.phone || <Tbd what="support phone number, or remove this line" />}</p></>,
       note: 'We reply within two business days. For billing issues, include your organization name and payment ID.',
     },
-    ...((LEGAL.legalEntity || LEGAL.address) ? [{
-      icon: <FileText size={22} />, tone: 'violet' as const, title: 'Registered business', lead: 'Legal entity and address for invoices and agreements.',
-      body: <>{LEGAL.legalEntity && <p className="contact-entity">{LEGAL.legalEntity}</p>}{LEGAL.address && <p className="whitespace-pre-line">{LEGAL.address}</p>}</>,
-    }] : []),
+    {
+      icon: <FileText size={22} />, tone: 'violet', title: 'Registered business', lead: 'Legal entity and address for invoices and agreements.',
+      body: <><p className="contact-entity">{LEGAL.legalEntity || <Tbd what="registered business name" />}</p><p className="whitespace-pre-line">{LEGAL.address || <Tbd what="full registered postal address" />}</p></>,
+    },
+    {
+      icon: <Scale size={22} />, tone: 'blue', title: 'Complaints', lead: 'Grievances about personal data, content or billing.',
+      body: <Link className="contact-mail" to="/grievance">Grievance Officer details</Link>,
+      note: 'Name, contact details and response time are on the Grievance Officer page.',
+    },
     {
       icon: <ShieldCheck size={22} />, tone: 'amber', title: 'Security reports', lead: 'Found a vulnerability? Send steps to reproduce.',
       body: <a className="contact-mail" href={mail('Security report')}>{LEGAL.supportEmail}</a>,

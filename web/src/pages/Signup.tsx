@@ -5,6 +5,7 @@ import type { Org, User } from '../lib/api';
 import { apiFetch } from '../lib/api';
 import { AuthSplitLayout } from '../components/auth/AuthSplitLayout';
 import { PasswordField, Input, Button } from '../components/ui';
+import { ConsentCheckbox } from '../components/legal/ConsentCheckbox';
 import { TurnstileWidget, type TurnstileWidgetHandle } from '../components/auth/TurnstileWidget';
 import { VerifyOtpView } from '../components/auth/VerifyOtpView';
 import { useTurnstileConfig } from '../hooks/useTurnstileConfig';
@@ -16,6 +17,7 @@ export const Signup: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
+  const [consent, setConsent] = useState(false);
   const [challengeError, setChallengeError] = useState('');
   const [step, setStep] = useState<'form' | 'verify'>('form');
   const [code, setCode] = useState('');
@@ -153,6 +155,8 @@ export const Signup: React.FC = () => {
           autoComplete="new-password"
         />
 
+        <ConsentCheckbox id="signup-consent" checked={consent} onChange={setConsent} />
+
         {turnstile.required && turnstile.siteKey && (
           <TurnstileWidget
             ref={challengeRef}
@@ -165,22 +169,12 @@ export const Signup: React.FC = () => {
         <Button
           type="submit"
           size="lg"
-          disabled={loading || turnstile.loading || Boolean(turnstile.error) || (turnstile.required && !turnstileToken)}
+          disabled={loading || !consent || turnstile.loading || Boolean(turnstile.error) || (turnstile.required && !turnstileToken)}
           className="w-full mt-1.5 h-11 font-semibold"
         >
           {loading ? 'Signing up…' : 'Create your account'}
         </Button>
 
-        <p className="text-xs text-muted-foreground text-center mt-2 leading-relaxed">
-          By signing up, you agree to our{' '}
-          <Link to="/terms" className="text-muted-foreground hover:text-foreground underline-offset-4">
-            Terms of Service
-          </Link>{' '}
-          and{' '}
-          <Link to="/privacy" className="text-muted-foreground hover:text-foreground underline-offset-4">
-            Privacy Policy
-          </Link>.
-        </p>
       </form>
     </AuthSplitLayout>
   );

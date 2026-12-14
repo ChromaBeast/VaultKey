@@ -28,6 +28,8 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((module) =
 const TermsPage = lazy(() => import('./pages/TermsPage').then((module) => ({ default: module.TermsPage })));
 const RefundPolicyPage = lazy(() => import('./pages/RefundPolicyPage').then((module) => ({ default: module.RefundPolicyPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
+const GrievancePage = lazy(() => import('./pages/GrievancePage').then((module) => ({ default: module.GrievancePage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 
 export const App: React.FC = () => {
@@ -48,6 +50,8 @@ export const App: React.FC = () => {
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/refunds" element={<RefundPolicyPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/grievance" element={<GrievancePage />} />
             </Route>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
