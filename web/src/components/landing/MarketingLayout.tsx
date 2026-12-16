@@ -11,6 +11,8 @@ const PAGE_TITLES: Record<string, string> = {
   '/privacy': 'Privacy Policy | VaultKey',
   '/refunds': 'Refunds and Cancellation | VaultKey',
   '/contact': 'Contact | VaultKey',
+  '/about': 'About | VaultKey',
+  '/grievance': 'Grievance Officer | VaultKey',
 };
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/': 'Store API keys and passwords in an encrypted vault. Load them into your app at runtime.',
@@ -21,6 +23,8 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
   '/privacy': 'What VaultKey collects, how it is stored, and how to delete it.',
   '/refunds': 'How VaultKey handles cancellations and refunds.',
   '/contact': 'Contact VaultKey about support, billing, security reports or Enterprise plans.',
+  '/about': 'What VaultKey is and who runs it.',
+  '/grievance': 'Grievance Officer details under the IT Act, 2000 and the DPDP Act, 2023.',
 };
 export function MarketingLayout() {
   const { pathname, hash } = useLocation();

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { LegalPage, LegalSection } from '../components/legal/LegalPage';
 import { LEGAL } from '../lib/legal';
 
@@ -32,7 +33,9 @@ export const RefundPolicyPage: React.FC = () => (
       <p>
         Billing questions and refund requests:{' '}
         <a href={`mailto:${LEGAL.supportEmail}?subject=Billing`} className="text-primary">{LEGAL.supportEmail}</a>.
-        Include your organization name and the Razorpay payment ID.
+        Include your organization name and the Razorpay payment ID. Unresolved complaints go to the{' '}
+        <Link to="/grievance" className="text-primary">Grievance Officer</Link>. Nothing here limits your rights under the
+        Consumer Protection Act, 2019 or the Consumer Protection (E-Commerce) Rules, 2020.
       </p>
     </LegalSection>
   </LegalPage>

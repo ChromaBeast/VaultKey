@@ -6,6 +6,7 @@ import type { InviteDetails } from '../lib/api';
 import { pushToast } from '../lib/toast';
 import { PasswordField } from '../components/ui/PasswordField';
 import { setSessionToken } from '../lib/session';
+import { ConsentCheckbox } from '../components/legal/ConsentCheckbox';
 
 export const AcceptInvitePage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -21,6 +22,7 @@ export const AcceptInvitePage: React.FC = () => {
 
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [consent, setConsent] = useState(false);
 
   useEffect(() => {
     if (!token) return;
@@ -118,10 +120,12 @@ export const AcceptInvitePage: React.FC = () => {
               minLength={8}
             />
 
+            <ConsentCheckbox id="accept-consent" checked={consent} onChange={setConsent} />
+
             <button
               type="submit"
               className="btn btn-primary w-full h-11 justify-center gap-2 mt-2 font-semibold"
-              disabled={submitting}
+              disabled={submitting || !consent}
             >
               {submitting ? 'Joining…' : 'Join Organization'}
               {!submitting && <ArrowRight size={14} />}

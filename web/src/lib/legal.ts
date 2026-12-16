@@ -1,7 +1,7 @@
-// Business details shown on the Terms, Refund and Contact pages. Razorpay's
-// website review expects a legal entity name and operating address on the
-// Contact page; fill these in before switching Razorpay to live mode.
-// Empty values are simply not rendered.
+// Business details shown on the Terms, Refund, Contact, About and Grievance pages and the footer.
+// Razorpay's website review expects a legal entity name and operating address on the Contact page;
+// fill these in before switching Razorpay to live mode. Empty values render as a visible
+// "[TO BE ADDED: ...]" marker (see components/legal/Tbd.tsx) instead of silently disappearing.
 export const LEGAL = {
   productName: 'VaultKey',
   legalEntity: '',
@@ -9,5 +9,5 @@ export const LEGAL = {
   supportEmail: 'sheersh@vaultkey.dev',
   phone: '',
   jurisdiction: 'India',
-  lastUpdated: 'October 2026',
+  lastUpdated: 'December 2026',
 } as const;

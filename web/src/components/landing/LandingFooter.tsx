@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Tbd } from '../legal/Tbd';
+import { LEGAL } from '../../lib/legal';
 
 const COLUMNS: { title: string; links: { to?: string; href?: string; label: string }[] }[] = [
   { title: 'Product', links: [{ to: '/how-it-works', label: 'How it works' }, { to: '/security', label: 'Why VaultKey' }, { to: '/pricing', label: 'Pricing' }, { to: '/docs', label: 'Docs' }] },
-  { title: 'Company', links: [{ to: '/contact', label: 'Contact' }, { href: 'https://github.com/ChromaBeast/VaultKey', label: 'GitHub' }] },
+  { title: 'Company', links: [{ to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/grievance', label: 'Grievance Officer' }, { href: 'https://github.com/ChromaBeast/VaultKey', label: 'GitHub' }] },
   { title: 'Legal', links: [{ to: '/terms', label: 'Terms' }, { to: '/privacy', label: 'Privacy' }, { to: '/refunds', label: 'Refunds' }] },
 ];
 
@@ -34,7 +36,10 @@ export const LandingFooter: React.FC = () => (
         </nav>
       </div>
       <div className="marketing-footer-bottom">
-        <p>© {new Date().getFullYear()} VaultKey Systems. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} {LEGAL.legalEntity || 'VaultKey'}. All rights reserved.</p>
+        <p>
+          {LEGAL.legalEntity || <Tbd what="registered business name" />}, {LEGAL.address || <Tbd what="full registered postal address" />}
+        </p>
       </div>
     </div>
   </footer>

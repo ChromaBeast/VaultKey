@@ -36,4 +36,12 @@
     <loc>https://vaultkey.sheershjaiswal.in/refunds</loc>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://vaultkey.sheershjaiswal.in/about</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://vaultkey.sheershjaiswal.in/grievance</loc>
+    <priority>0.4</priority>
+  </url>
 </urlset>
