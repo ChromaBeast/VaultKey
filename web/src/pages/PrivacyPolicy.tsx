@@ -9,8 +9,7 @@ export const PrivacyPolicy: React.FC = () => (
     <LegalSection title="1. Who we are">
       <p>
         VaultKey is built and run by Sheersh Jaiswal, New Delhi, India, who is the data fiduciary for the data described
-        here on the hosted service. Registered business name:{' '}
-        {LEGAL.legalEntity || <Tbd what="registered business name" />}. For self-hosted installations the operator who runs
+        here on the hosted service. Operator: {LEGAL.legalEntity}. For self-hosted installations the operator who runs
         the installation controls the data, the database, backups and providers.
       </p>
     </LegalSection>

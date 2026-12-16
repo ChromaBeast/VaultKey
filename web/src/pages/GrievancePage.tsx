@@ -13,15 +13,15 @@ export const GrievancePage: React.FC = () => (
         made under it, and the Digital Personal Data Protection Act, 2023.
       </p>
       <dl className="legal-dl">
-        <dt>Name</dt><dd><Tbd what="Grievance Officer name" /></dd>
-        <dt>Designation</dt><dd><Tbd what="designation" /></dd>
-        <dt>Email</dt><dd><Tbd what="Grievance Officer email" /></dd>
+        <dt>Name</dt><dd>Sheersh Jaiswal</dd>
+        <dt>Designation</dt><dd>Developer and owner</dd>
+        <dt>Email</dt><dd><a href="mailto:sheersh@vaultkey.dev">sheersh@vaultkey.dev</a></dd>
         <dt>Phone</dt><dd><Tbd what="phone number" /></dd>
         <dt>Address</dt><dd><Tbd what="full postal address" /></dd>
         <dt>Response time</dt><dd><Tbd what="time within which complaints are acknowledged and resolved" /></dd>
       </dl>
       <p>
-        Until these details are filled in, write to <a href={`mailto:${LEGAL.supportEmail}`} className="text-primary">{LEGAL.supportEmail}</a> and
+        Write to <a href={`mailto:${LEGAL.supportEmail}`} className="text-primary">{LEGAL.supportEmail}</a> and
         mention that it is a grievance.
       </p>
     </LegalSection>
