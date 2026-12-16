@@ -4,7 +4,7 @@
 // "[TO BE ADDED: ...]" marker (see components/legal/Tbd.tsx) instead of silently disappearing.
 export const LEGAL = {
   productName: 'VaultKey',
-  legalEntity: '',
+  legalEntity: 'Sheersh Jaiswal (individual developer, not a registered business)',
   address: '',
   supportEmail: 'sheersh@vaultkey.dev',
   phone: '',

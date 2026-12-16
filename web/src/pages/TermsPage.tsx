@@ -61,7 +61,7 @@ export const TermsPage: React.FC = () => (
         We may update these terms and will notify account owners of material changes by email. You may stop using the
         service at any time. These terms are governed by the laws of {LEGAL.jurisdiction}; courts at{' '}
         <Tbd what="city whose courts have jurisdiction" /> have jurisdiction, subject to any rights you have as a consumer.
-        The registered business behind the service is {LEGAL.legalEntity || <Tbd what="registered business name" />}. Questions:{' '}
+        The service is run by {LEGAL.legalEntity}. Questions:{' '}
         <a href={`mailto:${LEGAL.supportEmail}`} className="text-primary">{LEGAL.supportEmail}</a>. Complaints go to the{' '}
         <Link to="/grievance" className="text-primary">Grievance Officer</Link>.
       </p>

@@ -15,8 +15,7 @@ export const AboutPage: React.FC = () => (
     </LegalSection>
     <LegalSection title="Who runs it">
       <p>
-        VaultKey is built and run by Sheersh Jaiswal, New Delhi, India. Registered business name:{' '}
-        {LEGAL.legalEntity || <Tbd what="registered business name" />}. Address:{' '}
+        VaultKey is built and run by Sheersh Jaiswal, New Delhi, India. Operator: {LEGAL.legalEntity}. Address:{' '}
         {LEGAL.address || <Tbd what="full registered postal address" />}
       </p>
     </LegalSection>

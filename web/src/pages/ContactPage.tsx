@@ -16,7 +16,7 @@ export const ContactPage: React.FC = () => {
       note: 'We reply within two business days. For billing issues, include your organization name and payment ID.',
     },
     {
-      icon: <FileText size={22} />, tone: 'violet', title: 'Registered business', lead: 'Legal entity and address for invoices and agreements.',
+      icon: <FileText size={22} />, tone: 'violet', title: 'Operator', lead: 'Who runs VaultKey, and the address for invoices and agreements.',
       body: <><p className="contact-entity">{LEGAL.legalEntity || <Tbd what="registered business name" />}</p><p className="whitespace-pre-line">{LEGAL.address || <Tbd what="full registered postal address" />}</p></>,
     },
     {
