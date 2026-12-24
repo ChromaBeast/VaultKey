@@ -108,6 +108,13 @@ var migrations = []migration{
 		_, err := d.Exec(`UPDATE api_keys SET kind = 'session' WHERE name LIKE 'Session: %'`)
 		return err
 	}},
+	{version: 11, fn: func(d *sql.DB) error {
+		// Every request appends to the audit chain and first reads the org's last
+		// entry by rowid. (org_id, created_at) cannot serve that order, so SQLite
+		// sorted the org's whole log each time.
+		_, err := d.Exec("CREATE INDEX IF NOT EXISTS idx_audit_org ON audit_log(org_id)")
+		return err
+	}},
 }
 
 func runMigrations(d *sql.DB) error {
